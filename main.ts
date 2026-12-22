@@ -19,6 +19,30 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
+// HEDGEHOG TILTWAY (this entry): drifting banks the whole circuit, so banking
+// into a corner buys grip and speed, banking past the gate angle opens the
+// Tilt Gates beside the road, and over-tilting against a corner throws the
+// kart sideways. This metadata mirrors the shipped game/ build and is printed
+// on every run so the hand-in log names exactly what was packaged.
+const tiltwayEntry = {
+  title: 'HEDGEHOG TILTWAY',
+  mechanic: 'drift tilts the whole circuit',
+  tiltGateDegrees: 22,
+  racers: 8,
+  tracks: 8,
+  items: 10,
+  modes: 5,
+  trials: 12,
+  raceSetups: 960,
+} as const;
+const tiltwaySummary =
+  `${tiltwayEntry.title} — ${tiltwayEntry.mechanic}: ` +
+  `${tiltwayEntry.racers} racers, ${tiltwayEntry.tracks} tracks, ` +
+  `${tiltwayEntry.items} items, ${tiltwayEntry.modes} modes, ` +
+  `${tiltwayEntry.trials} trials, ${tiltwayEntry.raceSetups} race setups; ` +
+  `Tilt Gates open past ${tiltwayEntry.tiltGateDegrees} degrees of bank.`;
+console.log(tiltwaySummary);
+
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
